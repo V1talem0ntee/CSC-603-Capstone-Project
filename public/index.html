@@ -9,6 +9,7 @@
     <script src="/itinerary.js" defer></script>
     <script src="/itinerary-view.js" defer></script>
     <script src="/app.js" defer></script>
+    <script src="/drafts.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -113,6 +114,21 @@
             </button>
           </div>
         </form>
+      </section>
+
+      <section class="drafts-panel" aria-labelledby="drafts-heading">
+        <div class="drafts-top">
+          <h2 id="drafts-heading">My saved drafts</h2>
+          <span id="account-name">Checking login...</span>
+          <a id="login-link" href="/login" hidden>Log in to save drafts</a>
+          <button id="logout-button" class="secondary-button" type="button" hidden>Log out</button>
+        </div>
+        <form id="draft-form" class="draft-form" hidden>
+          <input id="draft-name" type="text" maxlength="80" placeholder="Draft name, e.g. Tokyo spring trip" aria-label="Draft name" required />
+          <button type="submit">Save draft</button>
+        </form>
+        <p id="draft-message" class="plan-feedback" role="status"></p>
+        <ul id="draft-list" class="draft-list"></ul>
       </section>
 
       <section class="output-panel" aria-labelledby="suggestions-heading">

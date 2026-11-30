@@ -245,3 +245,29 @@ input.stay-choice-input { flex: 0 0 auto; width: 16px; height: 16px; margin: 3px
   .prompt-actions { align-items: stretch; flex-direction: column; }
   .prompt-next { padding: 22px 18px; }
 }
+
+/* Login page and saved drafts: */
+/* Make "hidden" actually hide things inside these section */
+.drafts-panel [hidden], .login-page [hidden] { display: none; }
+
+/* Login page: */
+.login-buttons { display: flex; gap: 10px; }
+.login-page { max-width: 480px; }
+.login-page .input-panel { margin-top: 24px; padding-bottom: 27px; }
+.login-page .field { margin-bottom: 18px; }
+
+/* My saved drafts: */
+.drafts-panel { margin-top: 24px; padding: 22px 30px; background: #fff; border: 1px solid var(--border); border-radius: 16px; font-size: 13px; }
+.drafts-panel h2 { margin: 0; font-size: 17px; flex: 1; }
+
+/* Title, login status, and log in/out button: */
+.drafts-top { display: flex; align-items: center; gap: 14px; }
+
+/* Draft name box and Save button */
+.draft-form { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.draft-form button { white-space: nowrap; }
+
+/* Saved Draft on one row, name on left, Load/Delete on right: */
+.draft-list { list-style: none; padding: 0; margin: 14px 0 0; color: var(--muted); }
+.draft-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); color: #253c35; }
+.draft-item span { flex: 1; }

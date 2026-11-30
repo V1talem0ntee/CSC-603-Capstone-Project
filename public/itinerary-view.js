@@ -520,6 +520,7 @@
   window.itineraryView = {
     hasPlan: () => Boolean(plan),
     getTrip: () => plan ? TravelPlan.validateTrip(plan) : null,
+    getPlan: () => plan ? structuredClone(plan) : null, // gives draft.js copy of current plan
     cancelResearch,
     show(value, reportValue = null) {
       const restored = TravelPlan.restorePlan(value);

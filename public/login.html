@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Log in - AI Travel WingMan</title>
+        <link rel="stylesheet" href="/styles.css" />
+        <script src="/login.js" defer></script>
+    </head>
+    <body>
+        <header class="site-header">
+            <a class="brand" href="/" aria-label="AI Travel WingMan home">
+                <span>AI Travel <strong>WingMan</strong></span>
+            </a>
+            <nav class="site-nav" aria-label="Planner pages">
+                <a href="/">Trip planner</a>
+                <a href="/personalized">Personalized travel</a>
+                <a href="/travel-dna">Create Travel DNA</a>
+            </nav>
+        </header>
+
+        <main class="planner login-page">
+            <h1>Log in to save your trips</h1>
+            <p class="intro-description">Your account lets you save trip drafts and allows you to open them again later.</p>
+
+            <section class="input-panel">
+                <form id="login-form">
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input id="username" name="username" type="text" autocomplete="username" minlength="3" maxlength="20" required />
+                        <p class="field-hint">3-20 letters, numbers, or underscores</p>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required />
+                        <p class="field-hint">At least 8 characters</p>
+                    </div>
+                    <p id="login-message" class="plan-feedback" role="status"></p>
+                    <div class="login-buttons">
+                        <button type="submit">Log in</button>
+                        <button id="register-button" type="button" class="secondary-button">Create account</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>

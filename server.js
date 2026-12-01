@@ -1,9 +1,8 @@
-const http = require('node:http');
+ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { createChatGPT } = require('./chatgpt');
-const { handleAccountRoutes } = require('./accountRoutes'); // Added for accountRoutes.js
 const { validateTrip, createReport, demoPlan } = require('./public/itinerary');
 const { validate: validatePersonalization } = require('./public/personalization');
 
@@ -68,20 +67,12 @@ function createApp({ auth = createChatGPT(), hostId, appPort = port } = {}) {
       .find(value => value.startsWith('wingman_session='))?.slice('wingman_session='.length);
     let session = sessions.get(cookie);
     if (session) session.lastUsed = Date.now();
-    if (await handleAccountRoutes(req, res, pathname)) return; // Handle account routes if applicable
     function redirectHome() {
       res.writeHead(303, { Location: '/' });
       res.end();
     }
     if (req.method === 'GET' && pathname === '/api/auth/status') {
       return sendJson(res, 200, auth.status(session));
-    }
-    if (req.method === 'GET' && pathname === '/api/models') {
-      try {
-        return sendJson(res, 200, await auth.listModels(session));
-      } catch (error) {
-        return sendJson(res, error.status || 502, { error: error.status ? error.message : 'Could not load ChatGPT models.' });
-      }
     }
     if (req.method === 'POST' && pathname === '/auth/chatgpt/start') {
       if (!session) {
@@ -117,12 +108,10 @@ function createApp({ auth = createChatGPT(), hostId, appPort = port } = {}) {
     '/personalization.js': ['personalization.js', 'text/javascript; charset=utf-8'],
     '/travel-dna.js': ['travel-dna.js', 'text/javascript; charset=utf-8'],
     '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
+    '/space-theme.css': ['space-theme.css', 'text/css; charset=utf-8'],
     '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
     '/itinerary.js': ['itinerary.js', 'text/javascript; charset=utf-8'],
     '/itinerary-view.js': ['itinerary-view.js', 'text/javascript; charset=utf-8'],
-    '/login': ['login.html', 'text/html; charset=utf-8'],
-    '/login.js': ['login.js', 'text/javascript; charset=utf-8'],
-    '/drafts.js': ['drafts.js', 'text/javascript; charset=utf-8'],
   };
   if (req.method === 'GET' && Object.hasOwn(publicFiles, pathname)) {
     const [filename, contentType] = publicFiles[pathname];
@@ -161,7 +150,7 @@ function createApp({ auth = createChatGPT(), hostId, appPort = port } = {}) {
       if (!auth.status(session).connected) {
         return sendJson(res, 200, { mode: 'demo', recommendations: { mode: 'unavailable', items: [], retrievedAt: null } });
       }
-      return sendJson(res, 200, { mode: 'chatgpt', recommendations: await auth.dining(session, trip, anchor, body.model) });
+      return sendJson(res, 200, { mode: 'chatgpt', recommendations: await auth.dining(session, trip, anchor) });
     } catch (error) {
       return sendJson(res, error.status || 500, { error: error.status ? error.message : 'Could not retrieve restaurant recommendations.' });
     }
@@ -179,7 +168,7 @@ function createApp({ auth = createChatGPT(), hostId, appPort = port } = {}) {
       const trip = body.trip === undefined ? undefined : validateTrip(body.trip, { destinationOptional: Boolean(personalization) });
       if (personalization && !trip) return sendJson(res, 400, { error: 'Personalized planning requires trip details.' });
       if (auth.status(session).connected) {
-        return sendJson(res, 200, await auth.suggest(session, message.trim(), trip, personalization, body.model));
+        return sendJson(res, 200, await auth.suggest(session, message.trim(), trip, personalization));
       }
       if (trip && !trip.destination) {
         return sendJson(res, 400, { error: 'Connect ChatGPT to receive an AI-recommended destination, or enter a destination to use demo mode.' });

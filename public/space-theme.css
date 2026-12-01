@@ -1,0 +1,105 @@
+/* AI Travel WingMan — space background + animated rainbow headings */
+/* Loaded after styles.css to keep the existing layout and form styling. */
+
+:root {
+  background: #050916;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at bottom, #18265c 0%, #070c22 55%, #000 100%);
+}
+
+/* Place the three stars layers behind site content, without blocking clicks. */
+.space {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: 200px 200px;
+  background-repeat: repeat;
+}
+
+.site-header,
+.planner {
+  position: relative;
+  z-index: 1;
+}
+
+.stars1 {
+  background-image:
+    radial-gradient(1px 1px at 25px 5px, white 99%, transparent),
+    radial-gradient(1px 1px at 50px 25px, white 99%, transparent),
+    radial-gradient(1px 1px at 125px 20px, white 99%, transparent),
+    radial-gradient(1.5px 1.5px at 50px 75px, white 99%, transparent),
+    radial-gradient(2px 2px at 15px 125px, white 99%, transparent),
+    radial-gradient(2.5px 2.5px at 110px 80px, white 99%, transparent);
+  animation: stars-move 180s linear infinite;
+}
+
+.stars2 {
+  background-image:
+    radial-gradient(1px 1px at 75px 125px, white 99%, transparent),
+    radial-gradient(1px 1px at 100px 75px, white 99%, transparent),
+    radial-gradient(1.5px 1.5px at 199px 100px, white 99%, transparent),
+    radial-gradient(2px 2px at 20px 50px, white 99%, transparent),
+    radial-gradient(2.5px 2.5px at 100px 5px, white 99%, transparent),
+    radial-gradient(2.5px 2.5px at 5px 5px, white 99%, transparent);
+  animation: stars-move 240s linear infinite reverse;
+}
+
+.stars3 {
+  background-image:
+    radial-gradient(1px 1px at 10px 10px, white 99%, transparent),
+    radial-gradient(1px 1px at 150px 150px, white 99%, transparent),
+    radial-gradient(1.5px 1.5px at 60px 170px, white 99%, transparent),
+    radial-gradient(1.5px 1.5px at 175px 180px, white 99%, transparent),
+    radial-gradient(2px 2px at 195px 95px, white 99%, transparent),
+    radial-gradient(2.5px 2.5px at 95px 145px, white 99%, transparent);
+  animation: stars-move 300s linear infinite;
+}
+
+@keyframes stars-move {
+  0%   { background-position: 0 0; opacity: 0.45; }
+  50%  { opacity: 0.85; }
+  100% { background-position: 200px -200px; opacity: 0.45; }
+}
+
+/* Seamlessly moving cyan / gold / magenta rainbow text. */
+.rainbow-text {
+  display: inline-block;
+  color: transparent;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #14ffe9 0px,
+    #ffc800 70px,
+    #ff00e0 140px,
+    #14ffe9 210px
+  );
+  background-size: 210px 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow-move 3s linear infinite;
+}
+
+@keyframes rainbow-move {
+  from { background-position: 0 0; }
+  to   { background-position: 210px 0; }
+}
+
+/* Text on the dark sky — white form cards retain their original colors. */
+.intro-description { color: #cbd5ee; }
+.eyebrow { color: #b9a6ff; }
+.site-nav a { color: #d5def4; }
+.site-nav a[aria-current="page"] { color: #fff; }
+.page-footer { color: #b7c4e0; }
+
+/* Respect the visitor's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .space,
+  .rainbow-text { animation: none; }
+}

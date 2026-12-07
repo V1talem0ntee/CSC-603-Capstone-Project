@@ -1,7 +1,9 @@
 const form = document.querySelector('#trip-form');
 const traveler = TravelPlan.traveler;
-document.querySelector('#traveler-name').textContent = traveler.name;
-document.querySelector('#traveler-origin').textContent = traveler.origin;
+const travelerName = document.querySelector('#traveler-name');
+const travelerOrigin = document.querySelector('#traveler-origin');
+if (travelerName) travelerName.textContent = traveler.name;
+if (travelerOrigin) travelerOrigin.textContent = traveler.origin;
 const destination = document.querySelector('#destination');
 const startDate = document.querySelector('#start-date');
 const endDate = document.querySelector('#end-date');
@@ -56,8 +58,8 @@ async function localRequest(url, body) {
 }
 
 function showAccount() {
-  modelField.hidden = true;
-  modelSelect.replaceChildren();
+  if (modelField) modelField.hidden = true;
+  if (modelSelect) modelSelect.replaceChildren();
   connectButton.hidden = account.connected;
   disconnectButton.hidden = !account.connected;
   usageLink.hidden = !account.connected;
@@ -79,7 +81,7 @@ async function loadAccount() {
     account = await response.json();
     showAccount();
     connectButton.disabled = false;
-    if (account.planEnabled) {
+    if (account.planEnabled && modelField && modelSelect) {
       const currentAccount = account;
       try {
         const result = await fetch('/api/models', { signal: AbortSignal.timeout(15000), cache: 'no-store' });
@@ -207,7 +209,7 @@ form.addEventListener('submit', async (event) => {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'TravelWingMan' },
-      body: JSON.stringify({ message, trip, model: modelSelect.value || undefined, ...(personalization ? { personalization } : {}) }),
+      body: JSON.stringify({ message, trip, model: modelSelect?.value || undefined, ...(personalization ? { personalization } : {}) }),
       signal: controller.signal,
     });
     const data = await response.json();

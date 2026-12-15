@@ -3,6 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { createChatGPT } = require('./chatgpt');
+const { handleAccountRoutes } = require('./accountRoutes');
 const { validateTrip, createReport, demoPlan } = require('./public/itinerary');
 const { validate: validatePersonalization } = require('./public/personalization');
 
@@ -71,6 +72,7 @@ function createApp({ auth = createChatGPT(), hostId, appPort = port } = {}) {
       res.writeHead(303, { Location: '/' });
       res.end();
     }
+    if (await handleAccountRoutes(req, res, pathname)) return;
     if (req.method === 'GET' && pathname === '/api/auth/status') {
       return sendJson(res, 200, auth.status(session));
     }
@@ -112,6 +114,9 @@ function createApp({ auth = createChatGPT(), hostId, appPort = port } = {}) {
     '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
     '/itinerary.js': ['itinerary.js', 'text/javascript; charset=utf-8'],
     '/itinerary-view.js': ['itinerary-view.js', 'text/javascript; charset=utf-8'],
+    '/login': ['login.html', 'text/html; charset=utf-8'],
+    '/login.js': ['login.js', 'text/javascript; charset=utf-8'],
+    '/drafts.js': ['drafts.js', 'text/javascript; charset=utf-8'],
   };
   if (req.method === 'GET' && Object.hasOwn(publicFiles, pathname)) {
     const [filename, contentType] = publicFiles[pathname];
